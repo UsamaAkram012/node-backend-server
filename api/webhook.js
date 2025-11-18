@@ -1,6 +1,5 @@
 const express = require("express");
 const bodyParser = require("body-parser");
-const serverless = require("serverless-http");
 
 const app = express();
 app.use(bodyParser.json());
@@ -51,4 +50,4 @@ app.post("/webhook", (req, res) => {
 // --------------------
 // EXPORT FOR VERCEL
 // --------------------
-module.exports = serverless(app);
+module.exports = app;
