@@ -1,7 +1,9 @@
 const express = require("express");
 const bodyParser = require("body-parser");
+const serverless = require("serverless-http");
 
-const app = express().use(bodyParser.json());
+const app = express();
+app.use(bodyParser.json());
 
 // --------------------
 // CONFIGURE YOUR VERIFY TOKEN
@@ -23,6 +25,8 @@ app.get("/webhook", (req, res) => {
     } else {
       return res.sendStatus(403);
     }
+  } else {
+    return res.sendStatus(400);
   }
 });
 
@@ -34,7 +38,6 @@ app.post("/webhook", (req, res) => {
 
   const body = req.body;
 
-  // WhatsApp / Facebook / IG events come here
   if (body.object) {
     console.log(JSON.stringify(body, null, 2));
 
@@ -46,9 +49,6 @@ app.post("/webhook", (req, res) => {
 });
 
 // --------------------
-// START SERVER
+// EXPORT FOR VERCEL
 // --------------------
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`🌐 Webhook server is running on port ${PORT}`);
-});
+module.exports = serverless(app);
